@@ -6,17 +6,11 @@ interface VideoWatermarkProps {
   containerRef?: React.RefObject<HTMLDivElement>;
 }
 
-// 隐藏手机号中间4位
-function maskPhone(phone: string): string {
-  if (phone.length !== 11) return phone;
-  return `${phone.slice(0, 3)}****${phone.slice(7)}`;
-}
-
 export default function VideoWatermark({ nickname, phone }: VideoWatermarkProps) {
   const [position, setPosition] = useState({ x: 10, y: 20 });
   const [direction, setDirection] = useState({ dx: 1, dy: 1 });
 
-  const watermarkText = `${nickname} ${maskPhone(phone)}`;
+  const watermarkText = `${nickname} ${phone}`;
 
   useEffect(() => {
     const interval = setInterval(() => {
