@@ -15,7 +15,6 @@ import {
   Button,
 } from 'antd';
 import {
-  PlayCircleOutlined,
   LockOutlined,
   ClockCircleOutlined,
   BookOutlined,
@@ -25,6 +24,7 @@ import {
 } from '@ant-design/icons';
 import { coursesApi } from '../api/courses';
 import type { Module, Session } from '../api/courses';
+import VideoPlayer from '../components/VideoPlayer';
 
 const { Title, Text, Paragraph } = Typography;
 const { Sider, Content } = Layout;
@@ -56,6 +56,7 @@ export default function CoursesPage() {
   const [loading, setLoading] = useState(true);
   const [modules, setModules] = useState<Module[]>([]);
   const [selectedSession, setSelectedSession] = useState<Session | null>(null);
+  const [videoUrl, setVideoUrl] = useState<string | null>(null);
   const [searchText, setSearchText] = useState('');
 
   useEffect(() => {
@@ -66,9 +67,11 @@ export default function CoursesPage() {
     try {
       const data = await coursesApi.getOutline();
       setModules(data);
-      // 默认选中第一节课
+      // 默认选中第一节课并加载视频
       if (data.length > 0 && data[0].sessions && data[0].sessions.length > 0) {
-        setSelectedSession(data[0].sessions[0]);
+        const firstSession = data[0].sessions[0];
+        setSelectedSession(firstSession);
+        loadSessionVideo(firstSession.id);
       }
     } catch (error) {
       console.error('加载课程大纲失败:', error);
@@ -78,8 +81,19 @@ export default function CoursesPage() {
     }
   };
 
+  const loadSessionVideo = async (sessionId: string) => {
+    try {
+      const sessionData = await coursesApi.getSession(sessionId);
+      setVideoUrl(sessionData.videoUrl);
+    } catch (error) {
+      console.error('加载视频失败:', error);
+      setVideoUrl(null);
+    }
+  };
+
   const handleSessionClick = (session: Session) => {
     setSelectedSession(session);
+    loadSessionVideo(session.id);
   };
 
   // 获取所有课时的扁平列表
@@ -277,25 +291,10 @@ export default function CoursesPage() {
 
             {/* 视频播放区域 */}
             <Card
-              style={{
-                background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-                borderRadius: 12,
-              }}
+              style={{ borderRadius: 12 }}
               styles={{ body: { padding: 0 } }}
             >
-              <div
-                style={{
-                  aspectRatio: '16/9',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#fff',
-                }}
-              >
-                <PlayCircleOutlined style={{ fontSize: 64, marginBottom: 16 }} />
-                <Text style={{ color: '#fff' }}>点击开始学习该章节视频课程</Text>
-              </div>
+              <VideoPlayer src={videoUrl} />
             </Card>
 
             {/* 课后练习入口 */}

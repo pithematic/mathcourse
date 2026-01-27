@@ -43,8 +43,11 @@ export default function SessionPage() {
   const loadSession = async (sessionId: string) => {
     try {
       const data = await coursesApi.getSession(sessionId);
+      console.log('Session data:', data);
+      console.log('Video URL:', data.videoUrl);
       setSession(data);
     } catch (error) {
+      console.error('Load session error:', error);
       message.error('加载课时失败');
     } finally {
       setLoading(false);
