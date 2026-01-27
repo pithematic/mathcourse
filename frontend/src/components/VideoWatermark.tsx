@@ -3,50 +3,36 @@ import { useEffect, useState } from 'react';
 interface VideoWatermarkProps {
   nickname: string;
   phone: string;
-  containerRef?: React.RefObject<HTMLDivElement>;
 }
 
 export default function VideoWatermark({ nickname, phone }: VideoWatermarkProps) {
-  const [position, setPosition] = useState({ x: 10, y: 20 });
-  const [direction, setDirection] = useState({ dx: 1, dy: 1 });
+  const [positionX, setPositionX] = useState(-30);
+  const [positionY, setPositionY] = useState(30);
 
   const watermarkText = `${nickname} ${phone}`;
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setPosition((prev) => {
-        let newX = prev.x + direction.dx * 0.5;
-        let newY = prev.y + direction.dy * 0.3;
-        let newDx = direction.dx;
-        let newDy = direction.dy;
-
-        // 边界检测，反弹
-        if (newX <= 0 || newX >= 70) {
-          newDx = -direction.dx;
-          newX = Math.max(0, Math.min(70, newX));
+      setPositionX((prev) => {
+        const newX = prev + 0.3;
+        // 超出右边界后，从左边重新进入，并随机调整垂直位置
+        if (newX > 100) {
+          setPositionY(20 + Math.random() * 50);
+          return -30;
         }
-        if (newY <= 5 || newY >= 85) {
-          newDy = -direction.dy;
-          newY = Math.max(5, Math.min(85, newY));
-        }
-
-        if (newDx !== direction.dx || newDy !== direction.dy) {
-          setDirection({ dx: newDx, dy: newDy });
-        }
-
-        return { x: newX, y: newY };
+        return newX;
       });
     }, 50);
 
     return () => clearInterval(interval);
-  }, [direction]);
+  }, []);
 
   return (
     <div
       style={{
         position: 'absolute',
-        left: `${position.x}%`,
-        top: `${position.y}%`,
+        left: `${positionX}%`,
+        top: `${positionY}%`,
         color: 'rgba(255, 255, 255, 0.3)',
         fontSize: 14,
         fontWeight: 500,
@@ -55,7 +41,6 @@ export default function VideoWatermark({ nickname, phone }: VideoWatermarkProps)
         whiteSpace: 'nowrap',
         textShadow: '1px 1px 2px rgba(0, 0, 0, 0.3)',
         zIndex: 10,
-        transition: 'left 0.05s linear, top 0.05s linear',
       }}
     >
       {watermarkText}
