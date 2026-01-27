@@ -26,6 +26,14 @@ const CoursesPage = lazy(() => import('./pages/CoursesPage'));
 const SessionPage = lazy(() => import('./pages/SessionPage'));
 const PracticePage = lazy(() => import('./pages/PracticePage'));
 
+// 管理后台页面
+const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
+const DashboardPage = lazy(() => import('./pages/admin/DashboardPage'));
+const CoursesManagePage = lazy(() => import('./pages/admin/CoursesManagePage'));
+const QuestionsManagePage = lazy(() => import('./pages/admin/QuestionsManagePage'));
+const VideosManagePage = lazy(() => import('./pages/admin/VideosManagePage'));
+const UsersManagePage = lazy(() => import('./pages/admin/UsersManagePage'));
+
 function Loading() {
   return (
     <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
@@ -52,6 +60,14 @@ function App() {
               <Route path="/courses" element={<CoursesPage />} />
               <Route path="/session/:id" element={<SessionPage />} />
               <Route path="/practice/:sessionId" element={<PracticePage />} />
+              {/* 管理后台 */}
+              <Route path="/govern" element={<AdminLayout />}>
+                <Route index element={<DashboardPage />} />
+                <Route path="courses" element={<CoursesManagePage />} />
+                <Route path="questions" element={<QuestionsManagePage />} />
+                <Route path="videos" element={<VideosManagePage />} />
+                <Route path="users" element={<UsersManagePage />} />
+              </Route>
             </Routes>
           </Suspense>
         </BrowserRouter>
