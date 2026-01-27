@@ -1,4 +1,6 @@
 import { Typography } from 'antd';
+import VideoWatermark from './VideoWatermark';
+import { useUser } from '../contexts/UserContext';
 
 const { Text } = Typography;
 
@@ -7,7 +9,7 @@ interface VideoPlayerProps {
 }
 
 export default function VideoPlayer({ src }: VideoPlayerProps) {
-  console.log('VideoPlayer src:', src);
+  const { user } = useUser();
 
   if (!src) {
     return (
@@ -21,24 +23,29 @@ export default function VideoPlayer({ src }: VideoPlayerProps) {
           justifyContent: 'center',
         }}
       >
-        <Text style={{ color: '#666' }}>暂无视频 (src is null)</Text>
+        <Text style={{ color: '#666' }}>暂无视频</Text>
       </div>
     );
   }
 
   return (
-    <div style={{ borderRadius: 8, overflow: 'hidden' }}>
+    <div style={{ position: 'relative', borderRadius: 8, overflow: 'hidden' }}>
       <video
         src={src}
         controls
         preload="metadata"
         playsInline
+        controlsList="nodownload"
         style={{
           width: '100%',
           display: 'block',
           backgroundColor: '#000',
         }}
       />
+      {/* 浮动水印 */}
+      {user && (
+        <VideoWatermark nickname={user.nickname} phone={user.phone} />
+      )}
     </div>
   );
 }

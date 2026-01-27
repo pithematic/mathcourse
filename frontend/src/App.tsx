@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ConfigProvider, Button, Typography } from 'antd';
 import zhCN from 'antd/locale/zh_CN';
 import { lazy, Suspense } from 'react';
+import { UserProvider } from './contexts/UserContext';
 
 const { Title, Text } = Typography;
 
@@ -43,16 +44,18 @@ function App() {
         },
       }}
     >
-      <BrowserRouter>
-        <Suspense fallback={<Loading />}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/courses" element={<CoursesPage />} />
-            <Route path="/session/:id" element={<SessionPage />} />
-            <Route path="/practice/:sessionId" element={<PracticePage />} />
-          </Routes>
-        </Suspense>
-      </BrowserRouter>
+      <UserProvider>
+        <BrowserRouter>
+          <Suspense fallback={<Loading />}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/courses" element={<CoursesPage />} />
+              <Route path="/session/:id" element={<SessionPage />} />
+              <Route path="/practice/:sessionId" element={<PracticePage />} />
+            </Routes>
+          </Suspense>
+        </BrowserRouter>
+      </UserProvider>
     </ConfigProvider>
   );
 }
