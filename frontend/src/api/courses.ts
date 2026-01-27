@@ -20,6 +20,7 @@ export interface Session {
   subtitle: string | null;
   keyPoints: string[] | null;
   videoStorageKey: string | null;
+  videoUrl: string | null;
   videoDuration: number | null;
   difficulty: number;
   isFree: boolean;

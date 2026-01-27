@@ -1,9 +1,13 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { VideosService } from '../videos/videos.service';
 
 @Injectable()
 export class SessionsService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private videosService: VideosService,
+  ) {}
 
   async findAll(moduleId?: string) {
     return this.prisma.session.findMany({
@@ -47,7 +51,13 @@ export class SessionsService {
       throw new NotFoundException(`Session with ID ${id} not found`);
     }
 
-    return session;
+    // 添加视频 URL
+    const videoUrl = this.videosService.getVideoUrl(session.videoStorageKey);
+
+    return {
+      ...session,
+      videoUrl,
+    };
   }
 
   async getOutline() {

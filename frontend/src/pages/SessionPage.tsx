@@ -13,10 +13,10 @@ import {
 } from 'antd';
 import {
   ArrowLeftOutlined,
-  PlayCircleOutlined,
   BookOutlined,
   ClockCircleOutlined,
 } from '@ant-design/icons';
+import VideoPlayer from '../components/VideoPlayer';
 import { coursesApi } from '../api/courses';
 import type { Session } from '../api/courses';
 
@@ -133,21 +133,7 @@ export default function SessionPage() {
 
           <Divider />
 
-          <div
-            style={{
-              backgroundColor: '#000',
-              borderRadius: 8,
-              aspectRatio: '16/9',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            <Space direction="vertical" align="center">
-              <PlayCircleOutlined style={{ fontSize: 64, color: '#fff' }} />
-              <Text style={{ color: '#fff' }}>视频播放区域 (Phase 4)</Text>
-            </Space>
-          </div>
+          <VideoPlayer src={session.videoUrl} />
 
           {session.questions && session.questions.length > 0 && (
             <>

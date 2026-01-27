@@ -178,13 +178,18 @@ async function main() {
       videoConfig = JSON.parse(fs.readFileSync(videoConfigPath, 'utf-8'));
     }
 
+    // 自动生成 videoStorageKey: videos/01_01.mp4, videos/01_02.mp4, ...
+    const moduleIndex = '01'; // 目前只有一个模块
+    const sessionIndex = String(sess.index).padStart(2, '0');
+    const autoVideoKey = `videos/${moduleIndex}_${sessionIndex}.mp4`;
+
     const session = await prisma.session.create({
       data: {
         moduleId: moduleIdMap[sess.module_id],
         title: sess.title,
         subtitle: sess.subtitle,
         keyPoints: sessionConfig.key_points,
-        videoStorageKey: videoConfig?.storage_key || null,
+        videoStorageKey: videoConfig?.storage_key || autoVideoKey,
         videoDuration: sessionConfig.video_duration,
         difficulty: sessionConfig.difficulty,
         isFree: sess.is_free,
