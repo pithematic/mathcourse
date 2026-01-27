@@ -8,7 +8,9 @@
 set -e
 
 # 配置
-VIDEO_DIR="${HOME}/课程内容/videos"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
+VIDEO_DIR="${PROJECT_DIR}/课程内容/videos"
 R2_BUCKET="mathcourse"
 R2_ENDPOINT="https://c469fe8b39d852ea5558056b7775485f.r2.cloudflarestorage.com"
 
