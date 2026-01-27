@@ -1,0 +1,11 @@
+{
+  "key_points": [
+    "加法交换律：a + b = b + a",
+    "加法结合律：(a + b) + c = a + (b + c)",
+    "乘法交换律：a × b = b × a",
+    "乘法结合律：(a × b) × c = a × (b × c)",
+    "运算律在简便计算中的应用"
+  ],
+  "difficulty": 2,
+  "video_duration": 1800
+}

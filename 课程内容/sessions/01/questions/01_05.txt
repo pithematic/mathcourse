@@ -1,0 +1,7 @@
+TYPE: fill_blank
+STEM: 【希望杯｜14届｜四年级1试】
+![题目](fig1)
+ANSWER: 1400
+EXPLANATION: 运用乘法交换律和结合律：$(25 \times 8) \times (259 \div 37) = 200 \times 7 = 1400$
+DIFFICULTY: 3
+TAGS: 乘法交换律,乘法结合律,凑整

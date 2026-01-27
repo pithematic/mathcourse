@@ -1,0 +1,42 @@
+[
+  {
+    "id": "calc",
+    "name": "计算模块",
+    "description": "基础运算与计算技巧，包括四则运算、运算律、分数运算等",
+    "icon": "calculator",
+    "color": "#6366F1",
+    "sort_order": 1
+  },
+  {
+    "id": "geometry",
+    "name": "几何模块",
+    "description": "图形认识与面积计算，包括三角形、四边形、圆等",
+    "icon": "shapes",
+    "color": "#10B981",
+    "sort_order": 2
+  },
+  {
+    "id": "number",
+    "name": "数论模块",
+    "description": "整除、质数、因数与倍数等数论基础",
+    "icon": "hash",
+    "color": "#F59E0B",
+    "sort_order": 3
+  },
+  {
+    "id": "counting",
+    "name": "计数模块",
+    "description": "排列组合、加乘原理等计数方法",
+    "icon": "grid",
+    "color": "#EF4444",
+    "sort_order": 4
+  },
+  {
+    "id": "applied",
+    "name": "应用题模块",
+    "description": "行程问题、工程问题、浓度问题等",
+    "icon": "lightbulb",
+    "color": "#8B5CF6",
+    "sort_order": 5
+  }
+]

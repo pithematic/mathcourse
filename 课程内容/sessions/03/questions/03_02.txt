@@ -1,0 +1,6 @@
+TYPE: fill_blank
+STEM: 【华杯赛｜21届｜小中决赛】计算：$(98 \times 76 - 679 \times 8) \div (24 \times 6 + 25 \times 25 \times 3 - 3) = $ ___
+ANSWER: 1
+EXPLANATION: 分解质因数：$(2 \times 7 \times 7 \times 4 \times 19 - 7 \times 97 \times 8) \div [3 \times (48 + 625 - 1)] = 8 \times 7 \times (7 \times 19 - 97) \div [3 \times 672] = 8 \times 7 \times 36 \div [3 \times 7 \times 96] = 1$
+DIFFICULTY: 5
+TAGS: 分解质因数,乘法分配律,综合运算

@@ -1,0 +1,7 @@
+TYPE: fill_blank
+STEM: 【华杯赛｜18届｜小中决赛】
+![题目](fig1)
+ANSWER: 6039
+EXPLANATION: $(2014 \times 2014 + 2012) - 2013 \times 2013 = 2014 \times 2013 + 2014 + 2012 - 2013 \times 2013 = 2013 \times (2014 - 2013) + 2014 + 2012 = 2013 + 2014 + 2012 = 6039$
+DIFFICULTY: 4
+TAGS: 乘法分配律,平方差,配对

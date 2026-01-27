@@ -1,0 +1,44 @@
+[
+  {
+    "index": 1,
+    "module_id": "calc",
+    "title": "交换律和结合律",
+    "subtitle": "加法交换律、结合律，乘法交换律、结合律的理解与应用",
+    "is_free": true
+  },
+  {
+    "index": 2,
+    "module_id": "calc",
+    "title": "乘法分配律",
+    "subtitle": "乘法分配律的正向与逆向应用，提取公因数技巧",
+    "is_free": true
+  },
+  {
+    "index": 3,
+    "module_id": "calc",
+    "title": "运算律综合应用",
+    "subtitle": "运算律的综合运用，简便计算技巧",
+    "is_free": true
+  },
+  {
+    "index": 4,
+    "module_id": "calc",
+    "title": "分数加减法的速算与技巧",
+    "subtitle": "通分技巧、裂项法的初步应用",
+    "is_free": true
+  },
+  {
+    "index": 5,
+    "module_id": "calc",
+    "title": "分数乘除法的简便运算",
+    "subtitle": "乘法交换律在分数中的应用，约分技巧",
+    "is_free": true
+  },
+  {
+    "index": 6,
+    "module_id": "calc",
+    "title": "繁分数的化简",
+    "subtitle": "繁分数的概念与化简方法",
+    "is_free": false
+  }
+]

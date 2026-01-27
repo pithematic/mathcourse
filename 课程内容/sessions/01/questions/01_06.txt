@@ -1,0 +1,7 @@
+TYPE: fill_blank
+STEM: 【华杯赛｜19届｜小中决赛】
+![题目](fig1)
+ANSWER: 56
+EXPLANATION: 设□×○=42，根据乘法交换律和结合律：$(\square \times 4) \times (\bigcirc \div 3) = \square \times \bigcirc \times 4 \div 3 = 42 \times 4 \div 3 = 14 \times 4 = 56$
+DIFFICULTY: 4
+TAGS: 乘法交换律,乘法结合律,代数思想

@@ -1,0 +1,7 @@
+TYPE: fill_blank
+STEM: 【希望杯｜13届｜四年级2试】
+![题目](fig1)
+ANSWER: 10
+EXPLANATION: 展开后分组：$[(55 \times 45 - 37 \times 43) - (3 \times 221 + 1)] \div 22 = (55 \times 44 + 55 - 37 \times 44 + 37 - 3 \times 220 - 3 - 1) \div 22 = 55 \times 44 \div 22 - 37 \times 44 \div 22 - 3 \times 220 \div 22 + (55 + 37 - 3 - 1) \div 22 = 110 - 74 - 30 + 4 = 10$
+DIFFICULTY: 4
+TAGS: 乘法分配律,分组,综合运算

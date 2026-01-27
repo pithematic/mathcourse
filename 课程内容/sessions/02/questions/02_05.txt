@@ -1,0 +1,7 @@
+TYPE: fill_blank
+STEM: 【华杯赛｜20届｜小中决赛】
+![题目](fig1)
+ANSWER: 61
+EXPLANATION: 提取公因数：$(3752 \div 2) \div 39 + (5030 \div 10) \div 39 = 1876 \div 39 + 503 \div 39 = (1876 + 503) \div 39 = 2379 \div 39 = 61$
+DIFFICULTY: 4
+TAGS: 乘法分配律,提取公因数,除法

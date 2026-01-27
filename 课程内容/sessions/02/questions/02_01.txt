@@ -1,0 +1,7 @@
+TYPE: fill_blank
+STEM: 【希望杯｜11届｜四年级2试】
+![题目](fig1)
+ANSWER: 111
+EXPLANATION: 提取公因数：$111 \div 3 + 222 \div 6 + 333 \div 9 = 111 \div 3 + 111 \times 2 \div 6 + 111 \times 3 \div 9 = (111 \div 3) \times 3 = 111$
+DIFFICULTY: 2
+TAGS: 乘法分配律,提取公因数

@@ -1,0 +1,11 @@
+TYPE: single_choice
+STEM: 【华杯赛｜23届｜小中初赛】
+![题目](fig1)
+OPTION_A: 大于1
+OPTION_B: 小于1
+OPTION_C: 等于1
+OPTION_D: 无法确定和1的大小
+ANSWER: D
+EXPLANATION: 需要分情况讨论：当 $A = B = 0.1$ 时，$A \times B = 0.01 < 0.9$，所以 $A \times B + 0.1 < 1$；当 $A = B = 0.99$ 时，$A \times B = 0.9801 > 0.9$，所以 $A \times B + 0.1 > 1$；当 $A = 0.96$，$B = 0.9 \div 0.96 = 15/16$ 时，$A \times B = 0.9$，所以 $A \times B + 0.1 = 1$。三种情况都有可能，所以无法确定。
+DIFFICULTY: 4
+TAGS: 分类讨论,小数乘法,取值范围

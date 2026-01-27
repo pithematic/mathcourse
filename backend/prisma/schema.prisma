@@ -1,0 +1,197 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// 用户角色枚举
+enum UserRole {
+  student
+  teacher
+  admin
+}
+
+// 题目类型枚举
+enum QuestionType {
+  single_choice
+  multiple_choice
+  fill_blank
+}
+
+// 日志操作类型枚举
+enum LogAction {
+  login
+  logout
+  view_session
+  play_video
+  submit_answer
+  import_question
+  update_premium
+}
+
+// 用户表
+model User {
+  id                String       @id @default(uuid())
+  phone             String       @unique @db.VarChar(20)
+  nickname          String?      @db.VarChar(50)
+  email             String?      @unique @db.VarChar(255)
+  avatarUrl         String?      @map("avatar_url") @db.VarChar(500)
+  role              UserRole     @default(student)
+  isPremium         Boolean      @default(false) @map("is_premium")
+  premiumExpiresAt  DateTime?    @map("premium_expires_at")
+  lastLoginAt       DateTime?    @map("last_login_at")
+  createdAt         DateTime     @default(now()) @map("created_at")
+  updatedAt         DateTime     @updatedAt @map("updated_at")
+
+  answers    UserAnswer[]
+  progress   Progress[]
+  accessLogs AccessLog[]
+
+  @@index([role])
+  @@map("users")
+}
+
+// 短信验证码表
+model SmsCode {
+  id        String   @id @default(uuid())
+  phone     String   @db.VarChar(20)
+  code      String   @db.VarChar(6)
+  expiresAt DateTime @map("expires_at")
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([phone, code])
+  @@index([expiresAt])
+  @@map("sms_codes")
+}
+
+// 模块表
+model Module {
+  id          String    @id @default(uuid())
+  name        String    @db.VarChar(100)
+  description String?   @db.Text
+  icon        String?   @db.VarChar(50)
+  color       String?   @db.VarChar(20)
+  sortOrder   Int       @default(0) @map("sort_order")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  sessions Session[]
+
+  @@index([sortOrder])
+  @@map("modules")
+}
+
+// 课时表
+model Session {
+  id              String   @id @default(uuid())
+  moduleId        String   @map("module_id")
+  title           String   @db.VarChar(200)
+  subtitle        String?  @db.Text
+  keyPoints       Json?    @map("key_points")
+  videoStorageKey String?  @map("video_storage_key") @db.VarChar(500)
+  videoDuration   Int?     @map("video_duration")
+  difficulty      Int      @default(1)
+  isFree          Boolean  @default(false) @map("is_free")
+  sortOrder       Int      @default(0) @map("sort_order")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  module    Module     @relation(fields: [moduleId], references: [id])
+  questions Question[]
+  progress  Progress[]
+
+  @@index([moduleId])
+  @@index([moduleId, sortOrder])
+  @@index([isFree])
+  @@map("sessions")
+}
+
+// 习题表
+model Question {
+  id              String       @id @default(uuid())
+  sessionId       String       @map("session_id")
+  externalId      String?      @map("external_id") @db.VarChar(50)
+  type            QuestionType
+  stemHtml        String       @map("stem_html") @db.Text
+  optionsJson     Json?        @map("options_json")
+  answerJson      Json         @map("answer_json")
+  explanationHtml String?      @map("explanation_html") @db.Text
+  difficulty      Int?
+  tags            String[]     @default([])
+  sortOrder       Int          @default(0) @map("sort_order")
+  createdAt       DateTime     @default(now()) @map("created_at")
+  updatedAt       DateTime     @updatedAt @map("updated_at")
+
+  session Session      @relation(fields: [sessionId], references: [id])
+  answers UserAnswer[]
+
+  @@index([sessionId])
+  @@index([sessionId, sortOrder])
+  @@index([difficulty])
+  @@index([tags], type: Gin)
+  @@map("questions")
+}
+
+// 用户答题记录
+model UserAnswer {
+  id         String   @id @default(uuid())
+  userId     String   @map("user_id")
+  questionId String   @map("question_id")
+  answerJson Json     @map("answer_json")
+  isCorrect  Boolean  @map("is_correct")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user     User     @relation(fields: [userId], references: [id])
+  question Question @relation(fields: [questionId], references: [id])
+
+  @@index([userId])
+  @@index([questionId])
+  @@index([userId, questionId])
+  @@map("user_answers")
+}
+
+// 学习进度表
+model Progress {
+  id                String    @id @default(uuid())
+  userId            String    @map("user_id")
+  sessionId         String    @map("session_id")
+  videoProgress     Int       @default(0) @map("video_progress")
+  videoCompleted    Boolean   @default(false) @map("video_completed")
+  practiceCompleted Boolean   @default(false) @map("practice_completed")
+  isCompleted       Boolean   @default(false) @map("is_completed")
+  completedAt       DateTime? @map("completed_at")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  user    User    @relation(fields: [userId], references: [id])
+  session Session @relation(fields: [sessionId], references: [id])
+
+  @@unique([userId, sessionId])
+  @@index([userId])
+  @@index([sessionId])
+  @@map("progress")
+}
+
+// 访问日志表
+model AccessLog {
+  id           String    @id @default(uuid())
+  userId       String?   @map("user_id")
+  action       LogAction
+  resourceType String?   @map("resource_type") @db.VarChar(50)
+  resourceId   String?   @map("resource_id")
+  ipAddress    String?   @map("ip_address") @db.VarChar(50)
+  userAgent    String?   @map("user_agent") @db.Text
+  extraData    Json?     @map("extra_data")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([action])
+  @@index([createdAt])
+  @@map("access_logs")
+}

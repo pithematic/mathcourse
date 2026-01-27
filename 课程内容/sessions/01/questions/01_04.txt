@@ -1,0 +1,7 @@
+TYPE: fill_blank
+STEM: 【希望杯｜13届｜四年级1试】
+![题目](fig1)
+ANSWER: 34
+EXPLANATION: 改变运算顺序：$(2468 \div 1234) \times (629 \div 37) = 2 \times 17 = 34$
+DIFFICULTY: 3
+TAGS: 乘法交换律,除法运算律,拆分

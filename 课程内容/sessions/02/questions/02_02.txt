@@ -1,0 +1,7 @@
+TYPE: fill_blank
+STEM: 【希望杯｜14届｜四年级2试】
+![题目](fig1)
+ANSWER: 1
+EXPLANATION: 分组配对：$2016 \times (2014 - 2013) - 2015 \times (2013 - 2012) = 2016 \times 1 - 2015 \times 1 = 2016 - 2015 = 1$
+DIFFICULTY: 3
+TAGS: 乘法分配律,配对,分组

@@ -1,0 +1,7 @@
+TYPE: fill_blank
+STEM: 【华杯赛｜19届｜小中决赛】
+![题目](fig1)
+ANSWER: 132
+EXPLANATION: 分组计算：$= 720 + 30 \times (7+4) + 6 - 56 \times (9+6) - 12 \times (5+2) = 720 + 330 + 6 - 840 - 84 = 132$
+DIFFICULTY: 5
+TAGS: 乘法分配律,分组,连乘

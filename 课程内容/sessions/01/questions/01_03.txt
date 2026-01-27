@@ -1,0 +1,7 @@
+TYPE: fill_blank
+STEM: 【希望杯｜11届｜四年级1试】
+![题目](fig1)
+ANSWER: 3700
+EXPLANATION: 运用乘法交换律和结合律：$(4 \times 25) \times 37 = 100 \times 37 = 3700$
+DIFFICULTY: 2
+TAGS: 乘法交换律,乘法结合律,凑整
